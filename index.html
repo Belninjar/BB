@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -13,298 +14,324 @@
       --border: rgba(255, 255, 255, 0.22);
       --border-hot: rgba(255, 255, 255, 0.52);
       --shadow: rgba(0, 0, 0, 0.65);
-    }* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-}
+      --pink-soft: #f7bfd6;
+      --yellow-soft: #f4e7a3;
+      --green-soft: #bfe8c8;
+      --blue-soft: #b9d8ff;
+    }
 
-html,
-body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.045), transparent 34%),
-    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.035), transparent 38%),
-    var(--bg);
-  color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 58px 58px;
-  mask-image: radial-gradient(circle at center, black, transparent 78%);
-}
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.045), transparent 34%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.035), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-.stage {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+    }
 
-.phrase-wrap {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(14px, 3.5vw, 34px);
-  width: min(1050px, 94vw);
-  min-height: 260px;
-}
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
 
-.word-slot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: clamp(150px, 24vw, 250px);
-  height: clamp(88px, 15vw, 136px);
-}
+    .phrase-wrap {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(14px, 3.5vw, 34px);
+      width: min(1050px, 94vw);
+      min-height: 260px;
+    }
 
-.word {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  transform: translateY(10px) scale(0.985);
-  transition: opacity 700ms ease, transform 700ms ease, filter 700ms ease;
-  filter: blur(10px);
-  font-size: clamp(2.15rem, 7.2vw, 6.9rem);
-  font-weight: 300;
-  letter-spacing: -0.055em;
-  line-height: 1;
-  text-shadow: 0 24px 70px rgba(255, 255, 255, 0.13);
-  white-space: nowrap;
-}
+    .word-slot {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: clamp(150px, 24vw, 250px);
+      height: clamp(88px, 15vw, 136px);
+    }
 
-.word.revealed {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-}
+    .word {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+      transition: opacity 700ms ease, transform 700ms ease, filter 700ms ease;
+      filter: blur(10px);
+      font-size: clamp(2.15rem, 7.2vw, 6.9rem);
+      font-weight: 300;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      text-shadow: 0 24px 70px rgba(255, 255, 255, 0.13);
+      white-space: nowrap;
+    }
 
-.swipe-guide {
-  position: absolute;
-  top: 18%;
-  bottom: 18%;
-  z-index: 2;
-  width: 3px;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(255, 255, 255, 0.18),
-    rgba(255, 255, 255, 0.42),
-    rgba(255, 255, 255, 0.18),
-    transparent
-  );
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
-  transition: opacity 360ms ease, transform 360ms ease;
-}
+    .word[data-word="0"] {
+      color: var(--pink-soft);
+      text-shadow: 0 24px 70px rgba(247, 191, 214, 0.24);
+    }
 
-.swipe-guide.guide-left {
-  left: -14px;
-  transform: translateX(8px);
-}
+    .word[data-word="1"] {
+      color: var(--yellow-soft);
+      text-shadow: 0 24px 70px rgba(244, 231, 163, 0.24);
+    }
 
-.swipe-guide.guide-right {
-  right: -14px;
-  transform: translateX(-8px);
-}
+    .word[data-word="2"] {
+      color: var(--green-soft);
+      text-shadow: 0 24px 70px rgba(191, 232, 200, 0.24);
+    }
 
-.swipe-guide.active {
-  opacity: 1;
-  transform: translateX(0);
-}
+    .word[data-word="3"] {
+      color: var(--blue-soft);
+      text-shadow: 0 24px 70px rgba(185, 216, 255, 0.24);
+    }
 
-.swipe-guide.hidden {
-  opacity: 0;
-}
+    .word.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
 
-.cover {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  cursor: grab;
-  touch-action: none;
-  border-radius: 22px;
-  background:
-    linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.025) 44%, rgba(255,255,255,0.09)),
-    radial-gradient(circle at 26% 18%, rgba(255,255,255,0.26), transparent 28%),
-    rgba(255,255,255,0.055);
-  border: 1px solid var(--border);
-  box-shadow:
-    0 28px 90px var(--shadow),
-    inset 0 1px 0 rgba(255,255,255,0.28),
-    inset 0 -1px 0 rgba(255,255,255,0.08);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  transform: translate3d(0, 0, 0);
-  transition:
-    transform 480ms cubic-bezier(.2,.9,.2,1),
-    opacity 420ms ease,
-    border-color 260ms ease,
-    filter 260ms ease;
-}
+    .swipe-guide {
+      position: absolute;
+      top: 18%;
+      bottom: 18%;
+      z-index: 2;
+      width: 3px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0.42),
+        rgba(255, 255, 255, 0.18),
+        transparent
+      );
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+      transition: opacity 360ms ease, transform 360ms ease;
+    }
 
-.cover::before {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.12);
-  pointer-events: none;
-}
+    .swipe-guide.guide-left {
+      left: -14px;
+      transform: translateX(8px);
+    }
 
-.cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.18) 18%, transparent 36%, transparent 100%);
-  opacity: 0.45;
-  transform: translateX(-16%);
-}
+    .swipe-guide.guide-right {
+      right: -14px;
+      transform: translateX(-8px);
+    }
 
-.cover.unlocked {
-  border-color: var(--border-hot);
-  filter: brightness(1.14);
-}
+    .swipe-guide.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
 
-.cover.locked {
-  opacity: 0.58;
-  cursor: not-allowed;
-  filter: grayscale(1) brightness(0.72);
-}
+    .swipe-guide.hidden {
+      opacity: 0;
+    }
 
-.cover.dragging {
-  cursor: grabbing;
-  transition: none;
-}
+    .cover {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      cursor: grab;
+      touch-action: none;
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.025) 44%, rgba(255,255,255,0.09)),
+        radial-gradient(circle at 26% 18%, rgba(255,255,255,0.26), transparent 28%),
+        rgba(255,255,255,0.055);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 28px 90px var(--shadow),
+        inset 0 1px 0 rgba(255,255,255,0.28),
+        inset 0 -1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      transform: translate3d(0, 0, 0);
+      transition:
+        transform 480ms cubic-bezier(.2,.9,.2,1),
+        opacity 420ms ease,
+        border-color 260ms ease,
+        filter 260ms ease;
+    }
 
-.cover.dismissed {
-  opacity: 0;
-  pointer-events: none;
-}
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      pointer-events: none;
+    }
 
-.hint {
-  position: fixed;
-  left: 50%;
-  bottom: max(22px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  opacity: 0.72;
-  text-align: center;
-  transition: opacity 500ms ease, transform 500ms ease;
-}
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.18) 18%, transparent 36%, transparent 100%);
+      opacity: 0.45;
+      transform: translateX(-16%);
+    }
 
-.hint.done {
-  opacity: 0;
-  transform: translateX(-50%) translateY(8px);
-}
+    .cover.unlocked {
+      border-color: var(--border-hot);
+      filter: brightness(1.14);
+    }
 
-canvas#confetti {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 20;
-}
+    .cover.locked {
+      opacity: 0.58;
+      cursor: not-allowed;
+      filter: grayscale(1) brightness(0.72);
+    }
 
-.completion-glow {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 48%);
-  transition: opacity 1200ms ease;
-}
+    .cover.dragging {
+      cursor: grabbing;
+      transition: none;
+    }
 
-.completion-glow.visible {
-  opacity: 1;
-}
+    .cover.dismissed {
+      opacity: 0;
+      pointer-events: none;
+    }
 
-@media (max-width: 760px) {
-  .phrase-wrap {
-    flex-direction: column;
-    gap: 18px;
-    min-height: auto;
-  }
+    .hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      text-align: center;
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
 
-  .word-slot {
-    width: min(86vw, 360px);
-    height: clamp(82px, 20vw, 112px);
-  }
+    .hint.done {
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+    }
 
-  .word {
-    font-size: clamp(2.35rem, 14vw, 4.5rem);
-  }
-}
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 20;
+    }
 
+    .completion-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 48%);
+      transition: opacity 1200ms ease;
+    }
+
+    .completion-glow.visible {
+      opacity: 1;
+    }
+
+    @media (max-width: 760px) {
+      .phrase-wrap {
+        flex-direction: column;
+        gap: 18px;
+        min-height: auto;
+      }
+
+      .word-slot {
+        width: min(86vw, 360px);
+        height: clamp(82px, 20vw, 112px);
+      }
+
+      .word {
+        font-size: clamp(2.35rem, 14vw, 4.5rem);
+      }
+    }
   </style>
 </head>
 <body>
   <main class="stage" aria-label="Phrase interactive à révéler par glissement">
-    <div class="completion-glow" id="completionGlow"></div><section class="phrase-wrap" id="phraseWrap">
-  <div class="word-slot">
-    <span class="swipe-guide guide-left"></span>
-    <span class="word" data-word="0">Jamais</span>
-    <div class="cover unlocked" data-cover="0" data-direction="left" aria-label="Glisser vers la gauche pour révéler Jamais"></div>
-  </div>
+    <div class="completion-glow" id="completionGlow"></div>
 
-  <div class="word-slot">
-    <span class="swipe-guide guide-right"></span>
-    <span class="word" data-word="1">deux</span>
-    <div class="cover locked" data-cover="1" data-direction="right" aria-label="Glisser vers la droite pour révéler deux"></div>
-  </div>
+    <section class="phrase-wrap" id="phraseWrap">
+      <div class="word-slot">
+        <span class="swipe-guide guide-left"></span>
+        <span class="word" data-word="0">Jamais</span>
+        <div class="cover unlocked" data-cover="0" data-direction="left" aria-label="Glisser vers la gauche pour révéler Jamais"></div>
+      </div>
 
-  <div class="word-slot">
-    <span class="swipe-guide guide-left"></span>
-    <span class="word" data-word="2">sans</span>
-    <div class="cover locked" data-cover="2" data-direction="left" aria-label="Glisser vers la gauche pour révéler sans"></div>
-  </div>
+      <div class="word-slot">
+        <span class="swipe-guide guide-right"></span>
+        <span class="word" data-word="1">deux</span>
+        <div class="cover locked" data-cover="1" data-direction="right" aria-label="Glisser vers la droite pour révéler deux"></div>
+      </div>
 
-  <div class="word-slot">
-    <span class="swipe-guide guide-right"></span>
-    <span class="word" data-word="3">trois</span>
-    <div class="cover locked" data-cover="3" data-direction="right" aria-label="Glisser vers la droite pour révéler trois"></div>
-  </div>
-</section>
+      <div class="word-slot">
+        <span class="swipe-guide guide-left"></span>
+        <span class="word" data-word="2">sans</span>
+        <div class="cover locked" data-cover="2" data-direction="left" aria-label="Glisser vers la gauche pour révéler sans"></div>
+      </div>
 
-<p class="hint" id="hint">Swipe les blocs dans l'ordre : gauche, droite, gauche, droite</p>
+      <div class="word-slot">
+        <span class="swipe-guide guide-right"></span>
+        <span class="word" data-word="3">trois</span>
+        <div class="cover locked" data-cover="3" data-direction="right" aria-label="Glisser vers la droite pour révéler trois"></div>
+      </div>
+    </section>
 
-  </main><canvas id="confetti"></canvas>
+  </main>
+
+  <canvas id="confetti"></canvas>
 
   <script>
     const covers = [...document.querySelectorAll('.cover')];
     const words = [...document.querySelectorAll('.word')];
     const guides = [...document.querySelectorAll('.swipe-guide')];
-    const hint = document.getElementById('hint');
     const glow = document.getElementById('completionGlow');
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
@@ -361,7 +388,6 @@ canvas#confetti {
       unlockNext();
 
       if (currentStep === covers.length) {
-        hint.classList.add('done');
         glow.classList.add('visible');
         setTimeout(() => startConfetti(), 2000);
       }
@@ -443,8 +469,8 @@ canvas#confetti {
 
       const colors = [
         '#f7bfd6',
-        '#bfe8c8',
         '#f4e7a3',
+        '#bfe8c8',
         '#b9d8ff'
       ];
 
@@ -500,5 +526,6 @@ canvas#confetti {
 
       requestAnimationFrame(draw);
     }
-  </script></body>
+  </script>
+</body>
 </html>
